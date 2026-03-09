@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - UKM Olahraga Polinela</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .sidebar { transition: transform 0.3s ease-in-out; }
+        .sidebar.collapsed { transform: translateX(-100%); }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        .stat-card { transition: all 0.3s ease; }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .table-row { transition: all 0.2s ease; }
+        .table-row:hover { background-color: #f8fafc; }
+        .status-badge { transition: all 0.2s ease; }
+        .status-badge:hover { transform: scale(1.05); }
+        .action-btn { transition: all 0.2s ease; }
+        .action-btn:hover { transform: scale(1.1); }
+        .nav-item { transition: all 0.2s ease; }
+        .nav-item:hover { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+        .nav-item.active { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+        .progress-bar { transition: width 0.5s ease; }
+        .modal { transition: opacity 0.3s ease; }
+        .modal-content { transition: transform 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-blue-50">
+    
+    <!-- ==================== LOGIN PAGE ==================== -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 via-blue-700 to-cyan-600 p-4">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-20 w-72 h-72 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-20 w-96 h-96 bg-cyan-300 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="relative bg-white/95 backdrop-blur-xl p-8 rounded-3xl shadow-2xl w-full max-w-md border border-white/20 slide-in">
+            <!-- Logo Header -->
+            <div class="text-center mb-8">
+                <div class="w-24 h-24 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl flex items-center justify-center text-white text-4xl mx-auto mb-4 shadow-lg shadow-blue-500/30">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800">Admin Dashboard</h1>
+                <p class="text-gray-500 mt-1">UKM Olahraga Politeknik Negeri Lampung</p>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-user mr-2 text-blue-500"></i>Username
+                    </label>
+                    <input type="text" id="username" 
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all" 
+                        placeholder="admin" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-lock mr-2 text-blue-500"></i>Password
+                    </label>
+                    <input type="password" id="password" 
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all" 
+                        placeholder="••••••••" required>
+                </div>
+                
+                <!-- Remember & Forgot -->
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                        <span class="text-gray-600">Ingat saya</span>
+                    </label>
+                    <a href="#" class="text-blue-600 hover:text-blue-700 font-medium">Lupa password?</a>
+                </div>
+                
+                <button type="submit" 
+                    class="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold py-3.5 rounded-xl hover:from-blue-700 hover:to-cyan-600 transition-all shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Masuk ke Dashboard
+                </button>
+            </form>
+            
+            <!-- Error Message -->
+            <div id="loginError" class="hidden mt-4 p-3 bg-red-50 text-red-700 rounded-xl text-sm text-center border border-red-200">
+                <i class="fas fa-exclamation-circle mr-2"></i>
+                <span id="loginErrorMsg"></span>
+            </div>
+            
+            <!-- Footer -->
+            <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+                <p class="text-sm text-gray-500">
+                    Default login: <span class="font-mono bg-gray-100 px-2 py-1 rounded">admin</span> / <span class="font-mono bg-gray-100 px-2 py-1 rounded">admin123</span>
+                </p>
+                <a href="/" class="inline-flex items-center gap-2 mt-4 text-blue-600 hover:text-blue-700 font-medium transition-colors">
+                    <i class="fas fa-arrow-left"></i>
+                    Kembali ke Landing Page
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DASHBOARD PAGE ==================== -->
+    <div id="dashboardPage" class="hidden min-h-screen">
+        
+        <!-- Top Navbar -->
+        <nav class="bg-white/95 backdrop-blur-md shadow-lg fixed w-full z-50 border-b border-gray-100">
+            <div class="flex justify-between items-center px-4 lg:px-8 py-4">
+                <!-- Left: Logo & Toggle -->
+<div class="flex items-center gap-4">
+    <button id="sidebarToggle" class="text-gray-600 hover:text-blue-600 p-2 rounded-lg hover:bg-blue-50 transition-all lg:hidden">
+        <i class="fas fa-bars text-xl"></i>
+    </button>
+    <div class="flex items-center gap-3">
+        <!-- Logo UKM -->
+        <img src="/images/logoukmo.png" alt="Logo UKM" class="w-12 h-12 object-contain bg-white rounded-xl p-1 shadow-lg">
+        
+        <div>
+            <h1 class="text-lg font-bold text-gray-800 leading-tight">Admin Dashboard</h1>
+            <p class="text-xs text-gray-500">UKM Olahraga Polinela</p>
+        </div>
+    </div>
+</div>
+                
+                <!-- Right: Actions -->
+                <div class="flex items-center gap-3">
+                    <!-- Back to Landing Page Button -->
+                    <a href="/" class="hidden sm:flex items-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-medium transition-all">
+                        <i class="fas fa-home"></i>
+                        <span class="hidden md:inline">Landing Page</span>
+                    </a>
+                    
+                    <!-- Refresh Button -->
+                    <button onclick="refreshData()" class="p-2.5 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all" title="Refresh Data">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    
+                    <!-- Notifications -->
+                    <button class="relative p-2.5 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all" title="Notifikasi">
+                        <i class="fas fa-bell"></i>
+                        <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                    
+                    <!-- User Profile -->
+                    <div class="flex items-center gap-3 pl-3 border-l border-gray-200">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-sm font-semibold text-gray-800">Administrator</p>
+                            <p class="text-xs text-gray-500">Super Admin</p>
+                        </div>
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold shadow-lg">
+                            A
+                        </div>
+                    </div>
+                    
+                    <!-- Logout Button -->
+                    <button onclick="logout()" class="p-2.5 text-red-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="flex pt-20">
+            
+            <!-- ==================== SIDEBAR ==================== -->
+            <aside id="sidebar" class="sidebar bg-white w-72 min-h-screen shadow-xl fixed left-0 top-20 z-40 border-r border-gray-100">
+                <div class="p-6">
+                    <!-- Search -->
+                    <div class="relative mb-6">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="Cari menu..." 
+                            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
+                    </div>
+                    
+                    <!-- Navigation -->
+                    <nav class="space-y-2">
+                        <button onclick="showSection('overview')" class="nav-item active w-full text-left px-4 py-3.5 rounded-xl flex items-center gap-3 transition-all">
+                            <i class="fas fa-chart-line w-5"></i>
+                            <span class="font-medium">Overview</span>
+                            <span class="ml-auto bg-blue-100 text-blue-600 text-xs px-2 py-0.5 rounded-full">Aktif</span>
+                        </button>
+                        
+                        <button onclick="showSection('registrations')" class="nav-item w-full text-left px-4 py-3.5 rounded-xl flex items-center gap-3 transition-all">
+                            <i class="fas fa-users w-5"></i>
+                            <span class="font-medium">Data Pendaftaran</span>
+                            <span id="pendingBadge" class="ml-auto bg-yellow-100 text-yellow-700 text-xs px-2 py-0.5 rounded-full hidden">0</span>
+                        </button>
+                        
+                        <button onclick="showSection('export')" class="nav-item w-full text-left px-4 py-3.5 rounded-xl flex items-center gap-3 transition-all">
+                            <i class="fas fa-download w-5"></i>
+                            <span class="font-medium">Export Data</span>
+                        </button>
+                        
+                        <button onclick="showSection('settings')" class="nav-item w-full text-left px-4 py-3.5 rounded-xl flex items-center gap-3 transition-all">
+                            <i class="fas fa-cog w-5"></i>
+                            <span class="font-medium">Pengaturan</span>
+                        </button>
+                    </nav>
+                    
+                    <!-- Quick Stats Mini -->
+                    <div class="mt-8 p-4 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl border border-blue-100">
+                        <p class="text-xs font-semibold text-blue-800 mb-3">📊 Statistik Hari Ini</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Pendaftaran Baru</span>
+                                <span class="font-bold text-blue-600" id="todayCount">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Perlu Approve</span>
+                                <span class="font-bold text-yellow-600" id="needApprove">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Back to Landing (Mobile) -->
+                    <a href="/" class="flex sm:hidden items-center gap-3 mt-6 px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-xl text-gray-700 font-medium transition-all">
+                        <i class="fas fa-home"></i>
+                        Kembali ke Landing Page
+                    </a>
+                </div>
+                
+                <!-- Sidebar Footer -->
+                <div class="absolute bottom-0 left-0 right-0 p-6 border-t border-gray-100 bg-white/50 backdrop-blur-sm">
+                    <p class="text-xs text-gray-400 text-center">
+                        © 2025 UKM Olahraga Polinela<br>
+                        <span class="text-blue-500">v2.0.0</span>
+                    </p>
+                </div>
+            </aside>
+
+            <!-- ==================== MAIN CONTENT ==================== -->
+            <main class="flex-1 ml-0 lg:ml-72 p-4 lg:p-8">
+                
+                <!-- Overview Section -->
+                <section id="overviewSection" class="fade-in">
+                    <!-- Welcome Banner -->
+                    <div class="bg-gradient-to-r from-blue-600 via-blue-700 to-cyan-600 rounded-3xl p-6 lg:p-8 mb-8 text-white shadow-xl shadow-blue-500/20">
+                        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                            <div>
+                                <h2 class="text-2xl lg:text-3xl font-bold mb-2">👋 Selamat Datang, Admin!</h2>
+                                <p class="text-blue-100">Kelola pendaftaran anggota UKM Olahraga dengan mudah dan efisien.</p>
+                            </div>
+                            <div class="flex gap-3">
+                                <button onclick="showSection('registrations')" class="px-5 py-2.5 bg-white/20 hover:bg-white/30 rounded-xl font-medium transition-all backdrop-blur-sm">
+                                    <i class="fas fa-users mr-2"></i>Lihat Pendaftaran
+                                </button>
+                                <button onclick="exportToCSV()" class="px-5 py-2.5 bg-white text-blue-600 hover:bg-blue-50 rounded-xl font-semibold transition-all shadow-lg">
+                                    <i class="fas fa-file-export mr-2"></i>Export
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-8">
+                        <!-- Total -->
+                        <div class="stat-card bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Total Pendaftaran</p>
+                                    <p class="text-3xl lg:text-4xl font-bold text-gray-800 mt-1" id="totalRegistrations">0</p>
+                                    <p class="text-green-500 text-xs mt-2 flex items-center gap-1">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span id="growthRate">+12%</span> dari bulan lalu
+                                    </p>
+                                </div>
+                                <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 shadow-lg">
+                                    <i class="fas fa-users text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pending -->
+                        <div class="stat-card bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Menunggu Approve</p>
+                                    <p class="text-3xl lg:text-4xl font-bold text-yellow-600 mt-1" id="pendingCount">0</p>
+                                    <button onclick="showSection('registrations'); filterByStatus('pending')" class="text-yellow-600 text-xs font-medium mt-2 hover:underline">
+                                        Lihat semua →
+                                    </button>
+                                </div>
+                                <div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center text-yellow-600 shadow-lg">
+                                    <i class="fas fa-clock text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Approved -->
+                        <div class="stat-card bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Disetujui</p>
+                                    <p class="text-3xl lg:text-4xl font-bold text-green-600 mt-1" id="approvedCount">0</p>
+                                    <p class="text-green-500 text-xs mt-2">
+                                        <span id="approvalRate">0%</span> rasio approve
+                                    </p>
+                                </div>
+                                <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 shadow-lg">
+                                    <i class="fas fa-check-circle text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Rejected -->
+                        <div class="stat-card bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Ditolak</p>
+                                    <p class="text-3xl lg:text-4xl font-bold text-red-600 mt-1" id="rejectedCount">0</p>
+                                    <p class="text-red-500 text-xs mt-2">
+                                        Perlu review ulang
+                                    </p>
+                                </div>
+                                <div class="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center text-red-600 shadow-lg">
+                                    <i class="fas fa-times-circle text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <!-- Pendaftaran per Olahraga -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-lg font-bold text-gray-800">📈 Pendaftaran per Cabang</h3>
+                                <select class="text-sm border border-gray-200 rounded-lg px-3 py-1.5 focus:border-blue-500 outline-none">
+                                    <option>Bulan Ini</option>
+                                    <option>Bulan Lalu</option>
+                                    <option>Tahun Ini</option>
+                                </select>
+                            </div>
+                            <div id="olahragaChart" class="space-y-4">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                        
+                        <!-- Status Distribution -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-lg font-bold text-gray-800">📊 Distribusi Status</h3>
+                                <button class="text-blue-600 text-sm font-medium hover:underline">Detail</button>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <div class="relative w-48 h-48">
+                                    <!-- Simple Donut Chart using CSS -->
+                                    <svg viewBox="0 0 100 100" class="w-full h-full transform -rotate-90">
+                                        <circle cx="50" cy="50" r="40" fill="none" stroke="#e5e7eb" stroke-width="20"/>
+                                        <circle cx="50" cy="50" r="40" fill="none" stroke="#3b82f6" stroke-width="20" 
+                                            stroke-dasharray="251.2" stroke-dashoffset="0" class="progress-bar"/>
+                                        <circle cx="50" cy="50" r="40" fill="none" stroke="#22c55e" stroke-width="20" 
+                                            stroke-dasharray="251.2" stroke-dashoffset="125.6" class="progress-bar"/>
+                                        <circle cx="50" cy="50" r="40" fill="none" stroke="#ef4444" stroke-width="20" 
+                                            stroke-dasharray="251.2" stroke-dashoffset="188.4" class="progress-bar"/>
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <div class="text-center">
+                                            <p class="text-2xl font-bold text-gray-800" id="donutTotal">0</p>
+                                            <p class="text-xs text-gray-500">Total</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <div class="w-3 h-3 bg-blue-500 rounded-full mx-auto mb-1"></div>
+                                    <p class="text-xs text-gray-500">Pending</p>
+                                    <p class="font-bold text-gray-800" id="donutPending">0</p>
+                                </div>
+                                <div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full mx-auto mb-1"></div>
+                                    <p class="text-xs text-gray-500">Approved</p>
+                                    <p class="font-bold text-gray-800" id="donutApproved">0</p>
+                                </div>
+                                <div>
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mx-auto mb-1"></div>
+                                    <p class="text-xs text-gray-500">Rejected</p>
+                                    <p class="font-bold text-gray-800" id="donutRejected">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-gray-800">🔔 Aktivitas Terbaru</h3>
+                            <button class="text-blue-600 text-sm font-medium hover:underline">Lihat Semua</button>
+                        </div>
+                        <div class="space-y-4" id="recentActivity">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Registrations Section -->
+                <section id="registrationsSection" class="hidden fade-in">
+                    <!-- Header -->
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">📋 Data Pendaftaran</h2>
+                            <p class="text-gray-500 text-sm">Kelola dan review pendaftaran anggota baru</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="relative">
+                                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" id="searchInput" placeholder="Cari nama/NIM..." 
+                                    class="pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all w-48 lg:w-64"
+                                    onkeyup="searchRegistrations()">
+                            </div>
+                            <select id="filterStatus" onchange="filterRegistrations()" 
+                                class="px-4 py-2.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
+                                <option value="all">Semua Status</option>
+                                <option value="pending">⏳ Pending</option>
+                                <option value="approved">✅ Approved</option>
+                                <option value="rejected">❌ Rejected</option>
+                            </select>
+                            <button onclick="exportToCSV()" class="px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl font-medium transition-all flex items-center gap-2">
+                                <i class="fas fa-file-csv"></i>
+                                <span class="hidden sm:inline">Export CSV</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gradient-to-r from-gray-50 to-gray-100">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">No</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Nama</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">NIM</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider hidden md:table-cell">Prodi</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider hidden lg:table-cell">Olahraga</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider hidden sm:table-cell">Tanggal</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="registrationsTable" class="divide-y divide-gray-100">
+                                    <!-- Dynamic content -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Empty State -->
+                        <div id="emptyState" class="hidden p-12 text-center">
+                            <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-inbox text-3xl text-gray-400"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Tidak ada data</h3>
+                            <p class="text-gray-500 text-sm">Belum ada pendaftaran yang sesuai dengan filter Anda.</p>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
+                            <p class="text-sm text-gray-500">
+                                Menampilkan <span id="showingStart">0</span>-<span id="showingEnd">0</span> dari <span id="totalCount">0</span> data
+                            </p>
+                            <div class="flex gap-2">
+                                <button class="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-all" disabled>
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-all">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Export Section -->
+                <section id="exportSection" class="hidden fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">📤 Export Data</h2>
+                    <p class="text-gray-500 mb-8">Download data pendaftaran dalam berbagai format</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- CSV Export -->
+                        <button onclick="exportToCSV()" class="group bg-white p-8 rounded-2xl shadow-lg border-2 border-green-200 hover:border-green-400 transition-all text-left">
+                            <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 mb-5 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-file-csv text-3xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Export CSV</h3>
+                            <p class="text-gray-500 text-sm mb-4">Format Excel/CSV yang kompatibel dengan semua spreadsheet.</p>
+                            <ul class="text-xs text-gray-400 space-y-1">
+                                <li>• Semua kolom data</li>
+                                <li>• Format tanggal Indonesia</li>
+                                <li>• Encoding UTF-8</li>
+                            </ul>
+                        </button>
+                        
+                        <!-- JSON Export -->
+                        <button onclick="exportToJSON()" class="group bg-white p-8 rounded-2xl shadow-lg border-2 border-blue-200 hover:border-blue-400 transition-all text-left">
+                            <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 mb-5 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-file-code text-3xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Export JSON</h3>
+                            <p class="text-gray-500 text-sm mb-4">Format JSON untuk integrasi dengan sistem lain.</p>
+                            <ul class="text-xs text-gray-400 space-y-1">
+                                <li>• Struktur data terorganisir</li>
+                                <li>• Siap untuk API</li>
+                                <li>• Metadata lengkap</li>
+                            </ul>
+                        </button>
+                        
+                        <!-- PDF Export (Coming Soon) -->
+                        <div class="bg-gray-50 p-8 rounded-2xl border-2 border-dashed border-gray-300 text-center">
+                            <div class="w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center text-gray-400 mb-5">
+                                <i class="fas fa-file-pdf text-3xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-gray-600 mb-2">Export PDF</h3>
+                            <p class="text-gray-400 text-sm mb-4">Fitur akan tersedia segera.</p>
+                            <span class="inline-block px-3 py-1 bg-gray-200 text-gray-500 text-xs rounded-full">Coming Soon</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Export Info -->
+                    <div class="mt-8 p-6 bg-blue-50 rounded-2xl border border-blue-100">
+                        <h4 class="font-semibold text-blue-800 mb-3">💡 Tips Export</h4>
+                        <ul class="text-sm text-blue-700 space-y-2">
+                            <li>• Data yang diexport sesuai dengan filter yang aktif</li>
+                            <li>• File akan otomatis terdownload ke perangkat Anda</li>
+                            <li>• Untuk data besar, export mungkin memerlukan waktu beberapa detik</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settingsSection" class="hidden fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">⚙️ Pengaturan</h2>
+                    <p class="text-gray-500 mb-8">Kelola konfigurasi sistem admin dashboard</p>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Profile Settings -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center gap-2">
+                                <i class="fas fa-user-circle text-blue-500"></i>
+                                Profil Admin
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                                    <input type="text" value="Administrator" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-blue-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                    <input type="email" value="admin@polinela.ac.id" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-blue-500 outline-none">
+                                </div>
+                                <button class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-all">
+                                    Simpan Perubahan
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Notification Settings -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center gap-2">
+                                <i class="fas fa-bell text-yellow-500"></i>
+                                Notifikasi
+                            </h3>
+                            <div class="space-y-4">
+                                <label class="flex items-center justify-between p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Pendaftaran Baru</p>
+                                        <p class="text-xs text-gray-500">Notifikasi saat ada pendaftaran masuk</p>
+                                    </div>
+                                    <input type="checkbox" checked class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+                                </label>
+                                <label class="flex items-center justify-between p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Status Berubah</p>
+                                        <p class="text-xs text-gray-500">Notifikasi saat status pendaftaran diubah</p>
+                                    </div>
+                                    <input type="checkbox" checked class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+                                </label>
+                                <label class="flex items-center justify-between p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Email Summary</p>
+                                        <p class="text-xs text-gray-500">Laporan mingguan via email</p>
+                                    </div>
+                                    <input type="checkbox" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== DETAIL MODAL ==================== -->
+    <div id="detailModal" class="modal hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="modal-content bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-white/95 backdrop-blur-sm px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800">📋 Detail Pendaftaran</h3>
+                <button onclick="closeModal()" class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-xl transition-all">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Content -->
+            <div id="modalContent" class="p-6 space-y-6">
+                <!-- Dynamic content -->
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="sticky bottom-0 bg-white/95 backdrop-blur-sm px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+                <button onclick="closeModal()" class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-medium transition-all">
+                    Tutup
+                </button>
+                <button id="modalApprove" class="px-6 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl font-medium transition-all hidden">
+                    <i class="fas fa-check mr-2"></i>Approve
+                </button>
+                <button id="modalReject" class="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-medium transition-all hidden">
+                    <i class="fas fa-times mr-2"></i>Reject
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-x-full transition-transform duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 flex items-center gap-3 max-w-sm">
+            <div id="toastIcon" class="w-10 h-10 rounded-full flex items-center justify-center"></div>
+            <div class="flex-1">
+                <p id="toastTitle" class="font-semibold text-gray-800"></p>
+                <p id="toastMessage" class="text-sm text-gray-500"></p>
+            </div>
+            <button onclick="hideToast()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Global Variables
+        let registrations = [];
+        let currentFilter = 'all';
+        let currentSection = 'overview';
+
+        // ==================== LOGIN ====================
+        document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'admin' && password === 'admin123') {
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('dashboardPage').classList.remove('hidden');
+                await loadRegistrations();
+                showToast('success', 'Login Berhasil!', 'Selamat datang di Admin Dashboard');
+            } else {
+                const errorDiv = document.getElementById('loginError');
+                document.getElementById('loginErrorMsg').textContent = 'Username atau password salah!';
+                errorDiv.classList.remove('hidden');
+                errorDiv.classList.add('pulse');
+                setTimeout(() => errorDiv.classList.remove('pulse'), 2000);
+            }
+        });
+
+        function logout() {
+            if (confirm('Yakin ingin logout?')) {
+                location.reload();
+            }
+        }
+
+        // ==================== DATA LOADING ====================
+        async function loadRegistrations() {
+            try {
+                const response = await fetch('/api/registrations');
+                registrations = await response.json();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                // Dummy data untuk testing
+                registrations = [
+                    { id: 1, nama_lengkap: 'Ahmad Fauzi', nim: '230501010', program_studi: 'Teknik Informatika', semester: 'Semester 4', olahraga: 'futsal', whatsapp: '081234567890', alasan: 'Ingin mengembangkan skill futsal dan berkontribusi untuk UKM', status: 'pending', created_at: '2025-01-15T10:00:00Z' },
+                    { id: 2, nama_lengkap: 'Siti Nurhaliza', nim: '230501011', program_studi: 'Akuntansi', semester: 'Semester 3', olahraga: 'badminton', whatsapp: '081234567891', alasan: 'Hobi badminton sejak SMA, ingin lanjut berkompetisi', status: 'approved', created_at: '2025-01-15T11:00:00Z' },
+                    { id: 3, nama_lengkap: 'Budi Santoso', nim: '230501012', program_studi: 'Teknik Mesin', semester: 'Semester 5', olahraga: 'basket', whatsapp: '081234567892', alasan: 'Ingin belajar teamwork melalui basket', status: 'pending', created_at: '2025-01-15T12:00:00Z' },
+                    { id: 4, nama_lengkap: 'Dewi Lestari', nim: '230501013', program_studi: 'Manajemen', semester: 'Semester 2', olahraga: 'volley', whatsapp: '081234567893', alasan: 'Suka olahraga tim dan ingin aktif di kampus', status: 'rejected', created_at: '2025-01-14T09:00:00Z' },
+                    { id: 5, nama_lengkap: 'Rizki Pratama', nim: '230501014', program_studi: 'Teknik Elektro', semester: 'Semester 4', olahraga: 'catur', whatsapp: '081234567894', alasan: 'Ingin mengasah strategi dan logika melalui catur', status: 'approved', created_at: '2025-01-14T14:00:00Z' }
+                ];
+            }
+            updateStats();
+            updateQuickStats();
+            renderTable(getFilteredData());
+            renderChart();
+            renderRecentActivity();
+        }
+
+        // ==================== STATS UPDATE ====================
+        function updateStats() {
+            const total = registrations.length;
+            const pending = registrations.filter(r => r.status === 'pending').length;
+            const approved = registrations.filter(r => r.status === 'approved').length;
+            const rejected = registrations.filter(r => r.status === 'rejected').length;
+            const approvalRate = total > 0 ? Math.round((approved / total) * 100) : 0;
+
+            document.getElementById('totalRegistrations').textContent = total;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('approvedCount').textContent = approved;
+            document.getElementById('rejectedCount').textContent = rejected;
+            document.getElementById('approvalRate').textContent = approvalRate + '%';
+            
+            // Update badge
+            const pendingBadge = document.getElementById('pendingBadge');
+            if (pending > 0) {
+                pendingBadge.textContent = pending;
+                pendingBadge.classList.remove('hidden');
+            } else {
+                pendingBadge.classList.add('hidden');
+            }
+        }
+
+        function updateQuickStats() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayCount = registrations.filter(r => r.created_at.startsWith(today)).length;
+            const needApprove = registrations.filter(r => r.status === 'pending').length;
+            
+            document.getElementById('todayCount').textContent = todayCount;
+            document.getElementById('needApprove').textContent = needApprove;
+        }
+
+        // ==================== CHART RENDERING ====================
+        function renderChart() {
+            const olahragaCount = {};
+            registrations.forEach(r => {
+                olahragaCount[r.olahraga] = (olahragaCount[r.olahraga] || 0) + 1;
+            });
+
+            const colors = {
+                'futsal': 'bg-green-500',
+                'badminton': 'bg-blue-500',
+                'basket': 'bg-orange-500',
+                'tenis_meja': 'bg-red-500',
+                'catur': 'bg-slate-500',
+                'volley': 'bg-yellow-500'
+            };
+
+            const chartDiv = document.getElementById('olahragaChart');
+            const total = registrations.length || 1;
+            
+            chartDiv.innerHTML = Object.entries(olahragaCount).map(([olahraga, count]) => {
+                const percentage = Math.round((count / total) * 100);
+                const colorClass = colors[olahraga] || 'bg-gray-500';
+                return `
+                    <div class="flex items-center gap-4">
+                        <div class="w-28 text-sm font-medium text-gray-700 capitalize truncate">${olahraga.replace('_', ' ')}</div>
+                        <div class="flex-1 bg-gray-100 rounded-full h-4 overflow-hidden">
+                            <div class="${colorClass} h-4 rounded-full progress-bar flex items-center justify-end px-2 text-white text-xs font-bold" style="width: ${percentage}%">${count}</div>
+                        </div>
+                        <div class="w-12 text-right text-sm font-semibold text-gray-600">${percentage}%</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Update donut chart
+            document.getElementById('donutTotal').textContent = total;
+            document.getElementById('donutPending').textContent = registrations.filter(r => r.status === 'pending').length;
+            document.getElementById('donutApproved').textContent = registrations.filter(r => r.status === 'approved').length;
+            document.getElementById('donutRejected').textContent = registrations.filter(r => r.status === 'rejected').length;
+        }
+
+        // ==================== TABLE RENDERING ====================
+        function getFilteredData() {
+            let data = [...registrations];
+            
+            // Filter by status
+            if (currentFilter !== 'all') {
+                data = data.filter(r => r.status === currentFilter);
+            }
+            
+            // Filter by search
+            const searchQuery = document.getElementById('searchInput')?.value.toLowerCase() || '';
+            if (searchQuery) {
+                data = data.filter(r => 
+                    r.nama_lengkap.toLowerCase().includes(searchQuery) || 
+                    r.nim.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            return data;
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('registrationsTable');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (data.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            
+            emptyState.classList.add('hidden');
+            
+            tbody.innerHTML = data.map((r, index) => `
+                <tr class="table-row">
+                    <td class="px-6 py-4 text-sm text-gray-900 font-medium">${index + 1}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold text-sm shadow">
+                                ${r.nama_lengkap.charAt(0)}
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-900">${r.nama_lengkap}</p>
+                                <p class="text-xs text-gray-500">${r.semester}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="font-mono text-sm bg-gray-100 px-2 py-1 rounded">${r.nim}</span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-600 hidden md:table-cell">${r.program_studi}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600 capitalize hidden lg:table-cell">
+                        <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-medium">${r.olahraga.replace('_', ' ')}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="status-badge px-3 py-1.5 rounded-full text-xs font-semibold ${getStatusBadge(r.status)}">
+                            ${getStatusIcon(r.status)} ${r.status}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-600 hidden sm:table-cell">${formatDate(r.created_at)}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-2">
+                            <button onclick="viewDetail(${r.id})" class="action-btn p-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg transition-all" title="Lihat Detail">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            ${r.status === 'pending' ? `
+                                <button onclick="updateStatus(${r.id}, 'approved')" class="action-btn p-2 text-green-600 hover:text-green-800 hover:bg-green-50 rounded-lg transition-all" title="Approve">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button onclick="updateStatus(${r.id}, 'rejected')" class="action-btn p-2 text-red-600 hover:text-red-800 hover:bg-red-50 rounded-lg transition-all" title="Reject">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // Update pagination info
+            document.getElementById('showingStart').textContent = data.length > 0 ? 1 : 0;
+            document.getElementById('showingEnd').textContent = data.length;
+            document.getElementById('totalCount').textContent = registrations.length;
+        }
+
+        function getStatusBadge(status) {
+            const badges = {
+                pending: 'bg-yellow-100 text-yellow-800',
+                approved: 'bg-green-100 text-green-800',
+                rejected: 'bg-red-100 text-red-800'
+            };
+            return badges[status] || 'bg-gray-100 text-gray-800';
+        }
+
+        function getStatusIcon(status) {
+            const icons = {
+                pending: '⏳',
+                approved: '✅',
+                rejected: '❌'
+            };
+            return icons[status] || '';
+        }
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('id-ID', {
+                day: 'numeric', month: 'short', year: 'numeric'
+            });
+        }
+
+        // ==================== SEARCH & FILTER ====================
+        function searchRegistrations() {
+            renderTable(getFilteredData());
+        }
+
+        function filterRegistrations() {
+            currentFilter = document.getElementById('filterStatus').value;
+            renderTable(getFilteredData());
+        }
+
+        function filterByStatus(status) {
+            currentFilter = status;
+            document.getElementById('filterStatus').value = status;
+            renderTable(getFilteredData());
+        }
+
+        // ==================== SECTION NAVIGATION ====================
+        function showSection(section) {
+            // Hide all sections
+            ['overview', 'registrations', 'export', 'settings'].forEach(s => {
+                document.getElementById(`${s}Section`).classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(`${section}Section`).classList.remove('hidden');
+            
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            event?.target?.closest('.nav-item')?.classList.add('active');
+            
+            currentSection = section;
+            
+            // Refresh data if needed
+            if (section === 'registrations' || section === 'overview') {
+                loadRegistrations();
+            }
+        }
+
+        function refreshData() {
+            showToast('info', 'Memuat Ulang...', 'Data sedang diperbarui');
+            loadRegistrations();
+        }
+
+        // ==================== STATUS UPDATE ====================
+        async function updateStatus(id, status) {
+            if (!confirm(`Yakin ingin mengubah status menjadi ${status}?`)) return;
+
+            try {
+                await fetch(`/api/registrations/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                await loadRegistrations();
+                showToast('success', 'Status Berhasil Diubah', `Pendaftaran telah di-${status}`);
+            } catch (error) {
+                showToast('error', 'Gagal', 'Tidak dapat mengubah status');
+            }
+        }
+
+        // ==================== DETAIL MODAL ====================
+        function viewDetail(id) {
+            const r = registrations.find(x => x.id === id);
+            if (!r) return;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <!-- Profile Header -->
+                <div class="flex items-center gap-4 p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                        ${r.nama_lengkap.charAt(0)}
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-gray-800">${r.nama_lengkap}</h4>
+                        <p class="text-sm text-gray-500">${r.nim} • ${r.program_studi}</p>
+                        <span class="inline-block mt-1 px-3 py-1 ${getStatusBadge(r.status)} rounded-full text-xs font-semibold">
+                            ${getStatusIcon(r.status)} ${r.status.toUpperCase()}
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Details Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-gray-50 rounded-xl">
+                        <p class="text-xs text-gray-500 mb-1">Program Studi</p>
+                        <p class="font-semibold text-gray-800">${r.program_studi}</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-xl">
+                        <p class="text-xs text-gray-500 mb-1">Semester</p>
+                        <p class="font-semibold text-gray-800">${r.semester}</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-xl">
+                        <p class="text-xs text-gray-500 mb-1">Cabang Olahraga</p>
+                        <p class="font-semibold text-gray-800 capitalize">${r.olahraga.replace('_', ' ')}</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-xl">
+                        <p class="text-xs text-gray-500 mb-1">WhatsApp</p>
+                        <p class="font-semibold text-gray-800">${r.whatsapp}</p>
+                    </div>
+                </div>
+                
+                <!-- Alasan -->
+                <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                    <p class="text-xs text-blue-600 font-semibold mb-2">📝 Alasan Bergabung</p>
+                    <p class="text-sm text-gray-700 leading-relaxed">${r.alasan}</p>
+                </div>
+                
+                <!-- Timestamps -->
+                <div class="flex items-center justify-between text-xs text-gray-500 pt-2 border-t border-gray-100">
+                    <span><i class="fas fa-clock mr-1"></i> Daftar: ${new Date(r.created_at).toLocaleString('id-ID')}</span>
+                    ${r.updated_at ? `<span><i class="fas fa-sync mr-1"></i> Update: ${new Date(r.updated_at).toLocaleString('id-ID')}</span>` : ''}
+                </div>
+            `;
+            
+            // Show/hide action buttons based on status
+            const approveBtn = document.getElementById('modalApprove');
+            const rejectBtn = document.getElementById('modalReject');
+            
+            if (r.status === 'pending') {
+                approveBtn.classList.remove('hidden');
+                rejectBtn.classList.remove('hidden');
+                approveBtn.onclick = () => { updateStatus(r.id, 'approved'); closeModal(); };
+                rejectBtn.onclick = () => { updateStatus(r.id, 'rejected'); closeModal(); };
+            } else {
+                approveBtn.classList.add('hidden');
+                rejectBtn.classList.add('hidden');
+            }
+            
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        // Close modal on outside click
+        document.getElementById('detailModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'detailModal') closeModal();
+        });
+
+        // ==================== EXPORT FUNCTIONS ====================
+        function exportToCSV() {
+            const data = getFilteredData();
+            if (data.length === 0) {
+                showToast('warning', 'Tidak Ada Data', 'Tidak ada data untuk diexport');
+                return;
+            }
+            
+            const headers = ['No', 'Nama', 'NIM', 'Program Studi', 'Semester', 'Olahraga', 'WhatsApp', 'Alasan', 'Status', 'Tanggal'];
+            const rows = data.map((r, i) => [
+                i + 1, r.nama_lengkap, r.nim, r.program_studi, r.semester, 
+                r.olahraga, r.whatsapp, r.alasan, r.status, formatDate(r.created_at)
+            ]);
+            
+            const csv = [headers, ...rows].map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+            downloadFile(csv, `pendaftaran_${new Date().toISOString().split('T')[0]}.csv`, 'text/csv;charset=utf-8;');
+            showToast('success', 'Export Berhasil', 'File CSV telah diunduh');
+        }
+
+        function exportToJSON() {
+            const data = getFilteredData();
+            if (data.length === 0) {
+                showToast('warning', 'Tidak Ada Data', 'Tidak ada data untuk diexport');
+                return;
+            }
+            
+            const json = JSON.stringify(data, null, 2);
+            downloadFile(json, `pendaftaran_${new Date().toISOString().split('T')[0]}.json`, 'application/json');
+            showToast('success', 'Export Berhasil', 'File JSON telah diunduh');
+        }
+
+        function downloadFile(content, filename, type) {
+            const blob = new Blob([content], { type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ==================== TOAST NOTIFICATION ====================
+        function showToast(type, title, message) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            const configs = {
+                success: { icon: '✅', bg: 'bg-green-100', text: 'text-green-600' },
+                error: { icon: '❌', bg: 'bg-red-100', text: 'text-red-600' },
+                warning: { icon: '⚠️', bg: 'bg-yellow-100', text: 'text-yellow-600' },
+                info: { icon: 'ℹ️', bg: 'bg-blue-100', text: 'text-blue-600' }
+            };
+            
+            const config = configs[type] || configs.info;
+            
+            icon.className = `w-10 h-10 rounded-full flex items-center justify-center ${config.bg} ${config.text}`;
+            icon.innerHTML = config.icon;
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            
+            toast.classList.remove('translate-x-full');
+            
+            setTimeout(hideToast, 4000);
+        }
+
+        function hideToast() {
+            document.getElementById('toast').classList.add('translate-x-full');
+        }
+
+        // ==================== RECENT ACTIVITY ====================
+        function renderRecentActivity() {
+            const recent = [...registrations]
+                .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+                .slice(0, 5);
+            
+            const container = document.getElementById('recentActivity');
+            container.innerHTML = recent.map(r => `
+                <div class="flex items-start gap-4 p-4 hover:bg-gray-50 rounded-xl transition-colors">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                        ${r.nama_lengkap.charAt(0)}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <p class="font-medium text-gray-800 truncate">${r.nama_lengkap}</p>
+                            <span class="text-xs text-gray-400">${formatDate(r.created_at)}</span>
+                        </div>
+                        <p class="text-sm text-gray-500 truncate">${r.program_studi} • ${r.olahraga}</p>
+                        <span class="inline-block mt-1 px-2 py-0.5 ${getStatusBadge(r.status)} rounded text-xs font-medium">
+                            ${r.status}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== SIDEBAR TOGGLE (Mobile) ====================
+        document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        });
+
+        // Close sidebar when clicking outside (mobile)
+        document.addEventListener('click', (e) => {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.getElementById('sidebarToggle');
+            if (window.innerWidth < 1024 && !sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                sidebar.classList.add('collapsed');
+            }
+        });
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize animations
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+            });
+            
+            // Animate cards on load
+            setTimeout(() => {
+                document.querySelectorAll('.stat-card').forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.4s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 300);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ==================== SEO META TAGS ==================== -->
+<title>UKM Olahraga - Politeknik Negeri Lampung | Salam Olahraga!!!</title>
+<meta name="description" content="Unit Kegiatan Mahasiswa Olahraga Politeknik Negeri Lampung. Wadah pengembangan bakat, prestasi, dan kesehatan melalui 6 cabang olahraga: Futsal, Badminton, Basket, Tenis Meja, Catur, dan Volley.">
+<meta name="keywords" content="UKM Olahraga, Polinela, Politeknik Negeri Lampung, Futsal, Badminton, Basket, Volley, Tenis Meja, Catur, Mahasiswa, Olahraga Lampung">
+<meta name="author" content="UKM Olahraga Polinela">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ukm.polinela.ac.id/">
+<meta property="og:title" content="UKM Olahraga - Politeknik Negeri Lampung">
+<meta property="og:description" content="Wadah pengembangan bakat dan prestasi olahraga mahasiswa Politeknik Negeri Lampung.">
+<meta property="og:image" content="/images/og-image.jpg">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://ukm.polinela.ac.id/">
+<meta property="twitter:title" content="UKM Olahraga - Politeknik Negeri Lampung">
+<meta property="twitter:description" content="Wadah pengembangan bakat dan prestasi olahraga mahasiswa Politeknik Negeri Lampung.">
+<meta property="twitter:image" content="/images/og-image.jpg">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="/images/logoukmo.png">
+<link rel="apple-touch-icon" href="/images/logoukmo.png">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Preconnect untuk performance -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+<!-- Schema.org Structured Data -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SportsOrganization",
+    "name": "UKM Olahraga Politeknik Negeri Lampung",
+    "alternateName": "UKM Olahraga Polinela",
+    "url": "https://ukm.polinela.ac.id",
+    "logo": "https://ukm.polinela.ac.id/images/logoukmo.png",
+    "description": "Wadah pengembangan bakat dan prestasi olahraga mahasiswa Politeknik Negeri Lampung",
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Soekarno Hatta No.10",
+        "addressLocality": "Bandar Lampung",
+        "addressRegion": "Lampung",
+        "addressCountry": "ID"
+    },
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+62-812-3456-7890",
+        "contactType": "customer service"
+    },
+    "sameAs": [
+        "https://www.instagram.com/ukmolahraga_polinela/",
+        "https://www.youtube.com/@UkmOlahragaPolinela",
+        "https://www.tiktok.com/@ukmolahragapolinela"
+    ]
+}
+</script>
+
+<style>
+body { font-family: 'Inter', sans-serif; }
+/* Animasi Scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Hover effect kartu */
+.sport-card, .program-card, .testi-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.sport-card:hover, .program-card:hover, .testi-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+/* Mobile menu transition */
+#mobile-menu {
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+#mobile-menu.active {
+    max-height: 400px;
+    opacity: 1;
+}
+/* FAQ Animation */
+.faq-content {
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+.faq-content.active {
+    max-height: 500px;
+    opacity: 1;
+}
+/* Scroll to Top Button */
+#scrollTopBtn {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+#scrollTopBtn.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+}
+#scrollTopBtn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <!-- Logo -->
+            <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <img src="/images/logoukmo.png" alt="Logo UKM" class="w-12 h-12 object-contain">
+                <div>
+                    <span class="block font-bold text-lg tracking-tight text-slate-800 leading-none">UKM POLINELA</span>
+                    <span class="block text-xs text-slate-500 font-medium">Olahraga</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-1">
+                <a href="#home" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 transition-all">Beranda</a>
+                <a href="#about" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 transition-all">Tentang</a>
+                <a href="#divisi" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 transition-all">Divisi</a>
+                <a href="/cek-status" class="px-4 py-2 rounded-lg text-sm font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 transition-all">
+                    <i class="fas fa-search mr-1"></i>Cek Status</a>
+                <a href="#galeri" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 transition-all">Galeri</a>
+                <a href="#program" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 transition-all">Program</a>
+                <a href="#struktur" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 transition-all">Struktur</a>
+                <a href="#faq" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 transition-all">FAQ</a>
+                <a href="#contact" class="ml-4 bg-blue-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-500/30">Daftar</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-btn" class="text-slate-600 hover:text-blue-600 focus:outline-none p-2">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden bg-white border-t border-slate-100">
+        <div class="px-4 pt-2 pb-6 space-y-1">
+            <a href="#home" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-600 hover:text-blue-600 transition-all">Beranda</a>
+            <a href="#about" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-600 hover:text-blue-600 transition-all">Tentang</a>
+            <a href="#divisi" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-600 hover:text-blue-600 transition-all">Divisi</a>
+            <a href="/cek-status" class="block px-4 py-3 rounded-lg text-base font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 transition-all">
+                <i class="fas fa-search mr-2"></i>Cek Status Pendaftaran</a>
+            <a href="#galeri" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-600 hover:text-blue-600 transition-all">Galeri</a>
+            <a href="#program" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-600 hover:text-blue-600 transition-all">Program</a>
+            <a href="#struktur" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-600 hover:text-blue-600 transition-all">Struktur</a>
+            <a href="#faq" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-600 hover:text-blue-600 transition-all">FAQ</a>
+            <a href="#contact" class="block mt-4 bg-blue-600 text-white px-4 py-3 rounded-lg text-center font-semibold hover:bg-blue-700 transition-all">Daftar Sekarang</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+    <!-- Background Image dengan Overlay -->
+    <div class="absolute inset-0 z-0">
+        <img src="/images/ukmo2.jpeg" alt="Background Olahraga" loading="lazy" class="w-full h-full object-cover">
+        <!-- Overlay Gradient untuk keterbacaan teks -->
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-blue-900/85 to-cyan-900/90"></div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div class="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-white border border-white/20 reveal">
+            <i class="fas fa-trophy text-yellow-300"></i>
+            <span>Unit Kegiatan Mahasiswa Olahraga Polinela</span>
+        </div>
+        
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 reveal" style="transition-delay: 100ms;">
+            Salam Satu Jiwa <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Semangat Sportifitas</span>
+        </h1>
+        
+        <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-200 mb-10 reveal" style="transition-delay: 200ms;">
+            Wadah pengembangan bakat, prestasi, dan kesehatan mahasiswa Politeknik Negeri Lampung melalui olahraga.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row justify-center gap-4 reveal" style="transition-delay: 300ms;">
+            <a href="#divisi" class="px-8 py-4 rounded-full bg-blue-600 text-white font-bold hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/30 flex items-center justify-center gap-2">
+                <i class="fas fa-compass"></i>
+                Jelajahi Divisi
+            </a>
+            <a href="#contact" class="px-8 py-4 rounded-full bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 font-bold hover:bg-white/20 transition-all flex items-center justify-center gap-2">
+                <i class="fas fa-user-plus"></i>
+                Gabung Sekarang
+            </a>
+        </div>
+        
+        <!-- Stats -->
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 reveal" style="transition-delay: 400ms;">
+            <div class="text-center bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
+                <div class="text-3xl md:text-4xl font-bold text-blue-400">6</div>
+                <div class="text-sm text-slate-300 mt-1">Cabang Olahraga</div>
+            </div>
+            <div class="text-center bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
+                <div class="text-3xl md:text-4xl font-bold text-cyan-400">200+</div>
+                <div class="text-sm text-slate-300 mt-1">Anggota Aktif</div>
+            </div>
+            <div class="text-center bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
+                <div class="text-3xl md:text-4xl font-bold text-blue-300">50+</div>
+                <div class="text-sm text-slate-300 mt-1">Prestasi</div>
+            </div>
+            <div class="text-center bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
+                <div class="text-3xl md:text-4xl font-bold text-cyan-300">17</div>
+                <div class="text-sm text-slate-300 mt-1">Pengurus</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ABOUT SECTION ==================== -->
+<section id="about" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-3xl opacity-20 blur-lg"></div>
+                    <img src="/images/FOTOUKMOH.jpeg" alt="About UKM" loading="lazy" class="relative rounded-2xl shadow-2xl w-full object-cover h-96">
+                    <!-- Floating Card -->
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                                <i class="fas fa-award text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-slate-900">15+</div>
+                                <div class="text-sm text-slate-500">Tahun Berdiri</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reveal" style="transition-delay: 200ms;">
+                <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase mb-2">Tentang Kami</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Membangun Generasi Sehat dan Berprestasi</h3>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    UKM Olahraga Politeknik Negeri Lampung adalah wadah bagi mahasiswa untuk mengembangkan bakat dan minat di bidang olahraga. Kami berkomitmen untuk menciptakan lingkungan yang suportif bagi pengembangan prestasi olahraga.
+                </p>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="fas fa-check text-blue-600 text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900">Fasilitas Lengkap</h4>
+                            <p class="text-sm text-slate-600">Dukungan fasilitas olahraga yang memadai</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="fas fa-check text-blue-600 text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900">Pelatih Profesional</h4>
+                            <p class="text-sm text-slate-600">Dibimbing oleh pelatih berpengalaman</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="fas fa-check text-blue-600 text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900">Komunitas Solid</h4>
+                            <p class="text-sm text-slate-600">Lingkungan yang suportif dan kekeluargaan</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#contact" class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-700 transition-colors">
+                    Pelajari Lebih Lanjut <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TIMELINE SEJARAH ==================== -->
+<section id="sejarah" class="py-20 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Perjalanan Kami</h2>
+            <h3 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">Sejarah & Prestasi</h3>
+            <p class="mt-4 text-slate-500">Perjalanan UKM Olahraga Polinela dari awal berdiri hingga kini.</p>
+        </div>
+        
+        <div class="relative">
+            <!-- Timeline line -->
+            <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-blue-200"></div>
+            
+            <!-- Timeline Item 1 -->
+            <div class="relative mb-12 reveal">
+                <div class="md:flex items-center justify-between">
+                    <div class="md:w-5/12"></div>
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow"></div>
+                    <div class="md:w-5/12 bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-600">
+                        <div class="text-blue-600 font-bold text-lg mb-2">2012</div>
+                        <h4 class="font-bold text-xl text-slate-900 mb-2">Pembentukan UKM Olahraga</h4>
+                        <p class="text-slate-600">UKM Olahraga Politeknik Negeri Lampung resmi dibentuk dengan 7 cabang olahraga awal.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Item 2 -->
+            <div class="relative mb-12 reveal">
+                <div class="md:flex items-center justify-between flex-row-reverse">
+                    <div class="md:w-5/12"></div>
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow"></div>
+                    <div class="md:w-5/12 bg-white p-6 rounded-xl shadow-md border-r-4 border-blue-600 md:text-right">
+                        <div class="text-blue-600 font-bold text-lg mb-2">2015</div>
+                        <h4 class="font-bold text-xl text-slate-900 mb-2">Ekspansi 6 Cabang Olahraga</h4>
+                        <p class="text-slate-600">berkurang divisi menjadi 6 cabang olahraga: Futsal, Badminton, Basket, Tenis Meja, Catur, dan Volley.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Item 3 -->
+            <div class="relative mb-12 reveal">
+                <div class="md:flex items-center justify-between">
+                    <div class="md:w-5/12"></div>
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow"></div>
+                    <div class="md:w-5/12 bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-600">
+                        <div class="text-blue-600 font-bold text-lg mb-2">2020</div>
+                        <h4 class="font-bold text-xl text-slate-900 mb-2">Juara Nasional</h4>
+                        <p class="text-slate-600">Meraih juara 3 Basket Championship tingkat nasional, pencapaian tertinggi dalam sejarah UKM.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Item 4 -->
+            <div class="relative reveal">
+                <div class="md:flex items-center justify-between flex-row-reverse">
+                    <div class="md:w-5/12"></div>
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow"></div>
+                    <div class="md:w-5/12 bg-white p-6 rounded-xl shadow-md border-r-4 border-blue-600 md:text-right">
+                        <div class="text-blue-600 font-bold text-lg mb-2">2024</div>
+                        <h4 class="font-bold text-xl text-slate-900 mb-2">200+ Anggota Aktif</h4>
+                        <p class="text-slate-600">Kini memiliki lebih dari 200 anggota aktif dan 50+ prestasi di berbagai kompetisi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== DIVISI SECTION ==================== -->
+<section id="divisi" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Cabang Olahraga</h2>
+            <h3 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">Pilih Passionmu</h3>
+            <p class="mt-4 text-slate-500 max-w-2xl mx-auto">Kami memiliki 6 divisi aktif dengan jadwal latihan rutin dan kompetisi berkala.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Futsal -->
+            <div class="sport-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm reveal relative group">
+                <div class="absolute inset-0 z-0">
+                    <img src="/images/futsal.jpeg" alt="Futsal Background" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-white"></div>
+                </div>
+                <div class="relative z-10 p-8">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-6 shadow-lg overflow-hidden border-2 border-white/30">
+                        <img src="/images/FutsalPolinela.jpg" alt="Futsal Logo" loading="lazy" class="w-16 h-16 object-contain">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Futsal</h3>
+                    <p class="text-slate-200 text-sm leading-relaxed mb-4">Tim futsal kompetitif dengan latihan rutin 3x seminggu dan mengikuti berbagai turnamen.</p>
+                    <div class="flex items-center gap-2 text-sm text-slate-200">
+                        <i class="fas fa-clock text-blue-400"></i>
+                        <span>Senin, Rabu, Jumat</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Badminton -->
+            <div class="sport-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm reveal relative group" style="transition-delay: 100ms;">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1534158914592-062992900be6?w=800&auto=format&fit=crop" alt="Badminton Background" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-white"></div>
+                </div>
+                <div class="relative z-10 p-8">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-6 shadow-lg overflow-hidden border-2 border-white/30">
+                        <img src="/images/logo-badminton.png" alt="Badminton Logo" loading="lazy" class="w-16 h-16 object-contain">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Badminton</h3>
+                    <p class="text-slate-200 text-sm leading-relaxed mb-4">Asah teknik smash dan netting bersama komunitas bulutangkis terbaik Polinela.</p>
+                    <div class="flex items-center gap-2 text-sm text-slate-200">
+                        <i class="fas fa-clock text-blue-400"></i>
+                        <span>Selasa, Kamis</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Basket -->
+            <div class="sport-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm reveal relative group" style="transition-delay: 200ms;">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&auto=format&fit=crop" alt="Basket Background" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-white"></div>
+                </div>
+                <div class="relative z-10 p-8">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-6 shadow-lg overflow-hidden border-2 border-white/30">
+                        <img src="/images/logo-basket.png" alt="Basket Logo" loading="lazy" class="w-16 h-16 object-contain">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Basket</h3>
+                    <p class="text-slate-200 text-sm leading-relaxed mb-4">Kembangkan skill dribble, shoot, dan teamwork dalam permainan basket.</p>
+                    <div class="flex items-center gap-2 text-sm text-slate-200">
+                        <i class="fas fa-clock text-blue-400"></i>
+                        <span>Sabtu, Minggu</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tenis Meja -->
+            <div class="sport-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm reveal relative group">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=800&auto=format&fit=crop" alt="Tenis Meja Background" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-white"></div>
+                </div>
+                <div class="relative z-10 p-8">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-6 shadow-lg overflow-hidden border-2 border-white/30">
+                        <img src="/images/logo-tenismeja.png" alt="Tenis Meja Logo" loading="lazy" class="w-16 h-16 object-contain">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Tenis Meja</h3>
+                    <p class="text-slate-200 text-sm leading-relaxed mb-4">Latihan kecepatan reaksi dan ketepatan pukulan dengan fasilitas meja standar.</p>
+                    <div class="flex items-center gap-2 text-sm text-slate-200">
+                        <i class="fas fa-clock text-blue-400"></i>
+                        <span>Rabu, Jumat</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Catur -->
+            <div class="sport-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm reveal relative group" style="transition-delay: 100ms;">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1528819620075-20e9910a94fe?w=800&auto=format&fit=crop" alt="Catur Background" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-white"></div>
+                </div>
+                <div class="relative z-10 p-8">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-6 shadow-lg overflow-hidden border-2 border-white/30">
+                        <img src="/images/logo-catur.png" alt="Catur Logo" loading="lazy" class="w-16 h-16 object-contain">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Catur</h3>
+                    <p class="text-slate-200 text-sm leading-relaxed mb-4">Olahraga otak untuk mengasah strategi, logika, dan konsentrasi.</p>
+                    <div class="flex items-center gap-2 text-sm text-slate-200">
+                        <i class="fas fa-clock text-blue-400"></i>
+                        <span>Kamis, Sabtu</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Volley -->
+            <div class="sport-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm reveal relative group" style="transition-delay: 200ms;">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&auto=format&fit=crop" alt="Volley Background" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-white"></div>
+                </div>
+                <div class="relative z-10 p-8">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-6 shadow-lg overflow-hidden border-2 border-white/30">
+                        <img src="/images/logo-volley.png" alt="Volley Logo" loading="lazy" class="w-16 h-16 object-contain">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Volley</h3>
+                    <p class="text-slate-200 text-sm leading-relaxed mb-4">Solidaritas tim dan kekuatan smash dalam permainan voli indoor.</p>
+                    <div class="flex items-center gap-2 text-sm text-slate-200">
+                        <i class="fas fa-clock text-blue-400"></i>
+                        <span>Senin, Kamis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== GALERI SECTION ==================== -->
+<section id="galeri" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Dokumentasi</h2>
+            <h3 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">Galeri Kegiatan</h3>
+            <p class="mt-4 text-slate-500 max-w-2xl mx-auto">Momen-momen seru dari berbagai kegiatan dan kompetisi kami.</p>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="reveal">
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&auto=format&fit=crop&q=80" alt="Latihan Futsal" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-semibold">Latihan Futsal</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reveal md:col-span-2 md:row-span-2" style="transition-delay: 100ms;">
+                <div class="relative group overflow-hidden rounded-2xl aspect-square md:aspect-auto md:h-full">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1600&auto=format&fit=crop&q=80" alt="Turnamen Basket Antar Kampus" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-semibold text-lg">Turnamen Basket Antar Kampus</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reveal" style="transition-delay: 200ms;">
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="/images/PRESTI.jpeg" alt="Badminton" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-semibold">Musyawarah Besar</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reveal">
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&auto=format&fit=crop&q=80" alt="Volley Ball" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-semibold">Volley Ball</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reveal" style="transition-delay: 100ms;">
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=1200&auto=format&fit=crop&q=80" alt="Tenis Meja" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-semibold">Tenis Meja</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reveal" style="transition-delay: 200ms;">
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="/images/MUBES.jpg" alt="Catur Competition" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-semibold">Musyawarah Nasional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PROGRAM KEGIATAN ==================== -->
+<section id="program" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Aktivitas</h2>
+            <h3 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">Program Kegiatan</h3>
+            <p class="mt-4 text-slate-500 max-w-2xl mx-auto">Berbagai program rutin dan insidental untuk mengembangkan potensi anggota.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="program-card bg-white rounded-2xl p-8 border border-slate-100 shadow-sm reveal">
+                <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 mb-6 text-2xl">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-3">Latihan Rutin</h4>
+                <p class="text-slate-500 text-sm mb-4">Jadwal latihan teratur untuk setiap cabang olahraga dengan pelatih berpengalaman.</p>
+                <ul class="space-y-2 text-sm text-slate-600">
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> 2-3x seminggu</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Fasilitas lengkap</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Pelatih profesional</li>
+                </ul>
+            </div>
+            
+            <div class="program-card bg-white rounded-2xl p-8 border border-slate-100 shadow-sm reveal" style="transition-delay: 100ms;">
+                <div class="w-14 h-14 bg-cyan-100 rounded-2xl flex items-center justify-center text-cyan-600 mb-6 text-2xl">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-3">Kompetisi Internal</h4>
+                <p class="text-slate-500 text-sm mb-4">Turnamen internal antar anggota untuk mengasah skill dan mencari bibit unggul.</p>
+                <ul class="space-y-2 text-sm text-slate-600">
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Setiap semester</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Hadiah menarik</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Sertifikat</li>
+                </ul>
+            </div>
+            
+            <div class="program-card bg-white rounded-2xl p-8 border border-slate-100 shadow-sm reveal" style="transition-delay: 200ms;">
+                <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600 mb-6 text-2xl">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-3">Turnamen Eksternal</h4>
+                <p class="text-slate-500 text-sm mb-4">Partisipasi dalam berbagai kompetisi antar kampus dan regional.</p>
+                <ul class="space-y-2 text-sm text-slate-600">
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> POPDA, PORDA</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Liga mahasiswa</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Invitation tournament</li>
+                </ul>
+            </div>
+            
+            <div class="program-card bg-white rounded-2xl p-8 border border-slate-100 shadow-sm reveal">
+                <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600 mb-6 text-2xl">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-3">Training Camp</h4>
+                <p class="text-slate-500 text-sm mb-4">Pemusatan latihan intensif untuk persiapan kompetisi besar.</p>
+                <ul class="space-y-2 text-sm text-slate-600">
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> 3-7 hari</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Materi intensif</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Evaluasi performa</li>
+                </ul>
+            </div>
+            
+            <div class="program-card bg-white rounded-2xl p-8 border border-slate-100 shadow-sm reveal" style="transition-delay: 100ms;">
+                <div class="w-14 h-14 bg-rose-100 rounded-2xl flex items-center justify-center text-rose-600 mb-6 text-2xl">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-3">Health & Fitness</h4>
+                <p class="text-slate-500 text-sm mb-4">Program kebugaran dan kesehatan untuk menjaga kondisi fisik anggota.</p>
+                <ul class="space-y-2 text-sm text-slate-600">
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Cek kesehatan rutin</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Gizi olahraga</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Physical test</li>
+                </ul>
+            </div>
+            
+            <div class="program-card bg-white rounded-2xl p-8 border border-slate-100 shadow-sm reveal" style="transition-delay: 200ms;">
+                <div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-600 mb-6 text-2xl">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-3">Bonding & Outing</h4>
+                <p class="text-slate-500 text-sm mb-4">Kegiatan kebersamaan untuk mempererat hubungan antar anggota.</p>
+                <ul class="space-y-2 text-sm text-slate-600">
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Gathering</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Team building</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Study tour</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TESTIMONI & PRESTASI ==================== -->
+<section id="testimoni" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Pencapaian</h2>
+            <h3 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">Prestasi UKM - Olahraga</h3>
+            <p class="mt-4 text-slate-500 max-w-2xl mx-auto">Raihan prestasi dan kata mereka yang telah bergabung.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <!-- Prestasi -->
+            <div class="reveal">
+                <div class="bg-gradient-to-br from-blue-600 to-cyan-700 rounded-2xl p-8 text-white h-full">
+                    <h4 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <i class="fas fa-trophy text-yellow-300"></i>
+                        Prestasi Terbaru
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-medal text-yellow-800"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold">Juara 1 Futsal POMDA 2024</h5>
+                                    <p class="text-sm text-blue-100">Tingkat Provinsi Lampung</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-medal text-gray-700"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold">Juara 2 Badminton Antar Kampus</h5>
+                                    <p class="text-sm text-blue-100">Regional Sumatera</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-medal text-orange-800"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold">Juara 3 Basket Championship</h5>
+                                    <p class="text-sm text-blue-100">Tingkat Nasional</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimoni -->
+            <div class="space-y-6">
+                <div class="testi-card bg-slate-50 rounded-2xl p-6 border border-slate-100 reveal">
+                    <div class="flex items-center gap-1 text-yellow-400 mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 mb-4 text-sm">"Bergabung dengan UKM Olahraga adalah keputusan terbaik. Saya bisa mengembangkan skill futsal sambil dapat banyak teman baru."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">A</div>
+                        <div>
+                            <div class="font-semibold text-sm">Ahmad Rizki</div>
+                            <div class="text-xs text-slate-500">Anggota Futsal - Teknik Mesin</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testi-card bg-slate-50 rounded-2xl p-6 border border-slate-100 reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-1 text-yellow-400 mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 mb-4 text-sm">"Latihan badminton di sini sangat terstruktur. Pelatihnya profesional dan fasilitasnya lengkap. Recommended!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-cyan-600 rounded-full flex items-center justify-center text-white font-bold">S</div>
+                        <div>
+                            <div class="font-semibold text-sm">Siti Nurhaliza</div>
+                            <div class="text-xs text-slate-500">Anggota Badminton - Akuntansi</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testi-card bg-slate-50 rounded-2xl p-6 border border-slate-100 reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-1 text-yellow-400 mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-slate-600 mb-4 text-sm">"Lingkungan yang sangat suportif. Dari yang awalnya tidak bisa basket, sekarang bisa ikut kompetisi."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold">B</div>
+                        <div>
+                            <div class="font-semibold text-sm">Budi Santoso</div>
+                            <div class="text-xs text-slate-500">Anggota Basket - TI</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== STRUKTUR ORGANISASI ==================== -->
+<section id="struktur" class="py-20 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-base text-blue-500 font-semibold tracking-wide uppercase">PRESIDIUM INTI</h2>
+            <h3 class="mt-2 text-3xl md:text-4xl font-bold">Struktur Organisasi</h3>
+            <p class="mt-4 text-slate-400">Dipimpin oleh 17 pengurus yang berdedikasi tinggi.</p>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- 1. Ketua Umum -->
+            <div class="reveal bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl text-center">
+                <div class="w-24 h-24 bg-slate-600 rounded-full mx-auto mb-4 overflow-hidden border-4 border-blue-500">
+                    <img src="/images/SALIM.jpeg" alt="Ketua" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white">Rizqy Agus Salim</h4>
+                <p class="text-blue-400 text-sm font-semibold mt-1">Ketua Umum</p>
+                <p class="text-slate-400 text-xs mt-2">Manajemen Informatika '23</p>
+            </div>
+            
+            <!-- 2. Wakil Ketua -->
+            <div class="reveal bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl text-center" style="transition-delay: 50ms;">
+                <div class="w-24 h-24 bg-slate-600 rounded-full mx-auto mb-4 overflow-hidden border-4 border-cyan-500">
+                    <img src="/images/SALIM.jpeg" alt="Wakil" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white">Nur Maya Romantir</h4>
+                <p class="text-cyan-400 text-sm font-semibold mt-1">Wakil Ketua Umum</p>
+                <p class="text-slate-400 text-xs mt-2">Pengembangan Produk Agroindustri '23</p>
+            </div>
+            
+            <!-- 3. Sekretaris -->
+            <div class="reveal bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl text-center" style="transition-delay: 100ms;">
+                <div class="w-24 h-24 bg-slate-600 rounded-full mx-auto mb-4 overflow-hidden border-4 border-indigo-500">
+                    <img src="/images/SALIM.jpeg" alt="Sekretaris" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white">Hanyfah Inas Syabira</h4>
+                <p class="text-indigo-400 text-sm font-semibold mt-1">Sekretaris Umum</p>
+                <p class="text-slate-400 text-xs mt-2">Akuntansi Bisnis Digital '23</p>
+            </div>
+            
+            <!-- 4. Bendahara -->
+            <div class="reveal bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl text-center" style="transition-delay: 150ms;">
+                <div class="w-24 h-24 bg-slate-600 rounded-full mx-auto mb-4 overflow-hidden border-4 border-purple-500">
+                    <img src="/images/SALIM.jpeg" alt="Bendahara" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white">Natazya Yulendra</h4>
+                <p class="text-purple-400 text-sm font-semibold mt-1">Bendahara Umum</p>
+                <p class="text-slate-400 text-xs mt-2">Akuntansi Bisnis Digital '23</p>
+            </div>
+            
+            <!-- 5. Sekretaris Staff -->
+            <div class="reveal bg-slate-800/50 p-6 rounded-2xl border border-slate-700/50 hover:bg-slate-800 transition-colors text-center">
+                <div class="w-20 h-20 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden border-2 border-blue-500">
+                    <img src="/images/SALIM.jpeg" alt="Staff" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Siska Apriliani</h4>
+                <p class="text-blue-400 text-xs font-semibold mt-1">Staff Sekretaris</p>
+                <p class="text-slate-400 text-xs mt-1">Akuntansi Perpajakan '24</p>
+            </div>
+            
+            <!-- 6. Bendahara Staff -->
+            <div class="reveal bg-slate-800/50 p-6 rounded-2xl border border-slate-700/50 hover:bg-slate-800 transition-colors text-center" style="transition-delay: 50ms;">
+                <div class="w-20 h-20 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden border-2 border-cyan-500">
+                    <img src="/images/SALIM.jpeg" alt="Staff" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Nabila Julia Anggraeni</h4>
+                <p class="text-cyan-400 text-xs font-semibold mt-1">Staff Bendahara</p>
+                <p class="text-slate-400 text-xs mt-1">Akuntansi Perpajakan '23</p>
+            </div>
+            
+            <!-- 7. Kapuslitbang -->
+            <div class="reveal bg-slate-800/50 p-6 rounded-2xl border border-slate-700/50 hover:bg-slate-800 transition-colors text-center" style="transition-delay: 100ms;">
+                <div class="w-20 h-20 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden border-2 border-orange-500">
+                    <img src="/images/SALIM.jpeg" alt="Kapuslitbang" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Ryan Dias Wicaksana</h4>
+                <p class="text-orange-400 text-xs font-semibold mt-1">Kapuslitbang</p>
+                <p class="text-slate-400 text-xs mt-1">Teknologi Rekayasa Kimia Industri '23</p>
+            </div>
+            
+            <!-- 8. Pembinaan -->
+            <div class="reveal bg-slate-800/50 p-6 rounded-2xl border border-slate-700/50 hover:bg-slate-800 transition-colors text-center" style="transition-delay: 150ms;">
+                <div class="w-20 h-20 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden border-2 border-rose-500">
+                    <img src="/images/SALIM.jpeg" alt="Pembinaan" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Dika Nizar Saputra</h4>
+                <p class="text-rose-400 text-xs font-semibold mt-1">Kabid Pembinaan</p>
+                <p class="text-slate-400 text-xs mt-1">Teknologi Rekayasa Kimia Industri '23</p>
+            </div>
+            
+            <!-- 9. Kominfo -->
+            <div class="reveal bg-slate-800/50 p-6 rounded-2xl border border-slate-700/50 hover:bg-slate-800 transition-colors text-center">
+                <div class="w-20 h-20 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden border-2 border-slate-400">
+                    <img src="/images/SALIM.jpeg" alt="Kominfo" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Ghaitza Zahira Sofi</h4>
+                <p class="text-slate-400 text-xs font-semibold mt-1">Kabid Kominfo</p>
+                <p class="text-slate-500 text-xs mt-1">Manajemen Informatika '23</p>
+            </div>
+            
+            <!-- 10. Kompetisi -->
+            <div class="reveal bg-slate-800/50 p-6 rounded-2xl border border-slate-700/50 hover:bg-slate-800 transition-colors text-center" style="transition-delay: 50ms;">
+                <div class="w-20 h-20 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden border-2 border-amber-500">
+                    <img src="/images/SALIM.jpeg" alt="Kompetisi" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Nandito Saputra Siagian</h4>
+                <p class="text-amber-400 text-xs font-semibold mt-1">Kabid Kompetisi</p>
+                <p class="text-slate-400 text-xs mt-1">Teknologi Rekayasa Kimia Industri '23</p>
+            </div>
+            
+            <!-- 11. Kesekretariatan -->
+            <div class="reveal bg-slate-800/30 p-5 rounded-xl border border-slate-700/30 text-center">
+                <div class="w-16 h-16 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden">
+                    <img src="/images/SALIM.jpeg" alt="Kesekretariatan" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Wahyudi Kurniawan</h4>
+                <p class="text-slate-400 text-xs mt-1">Kasubag Kesekretariatan</p>
+                <p class="text-slate-500 text-xs">Teknologi Pembenihan Ikan '23</p>
+            </div>
+            
+            <!-- 12. Futsal -->
+            <div class="reveal bg-slate-800/30 p-5 rounded-xl border border-slate-700/30 text-center" style="transition-delay: 50ms;">
+                <div class="w-16 h-16 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden">
+                    <img src="/images/SALIM.jpeg" alt="Futsal" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Muhammad Nurrohman</h4>
+                <p class="text-slate-400 text-xs mt-1">Kadiv Futsal</p>
+                <p class="text-slate-500 text-xs">Teknologi Rekayasa Kimia Industri '23</p>
+            </div>
+            
+            <!-- 13. Volley -->
+            <div class="reveal bg-slate-800/30 p-5 rounded-xl border border-slate-700/30 text-center" style="transition-delay: 100ms;">
+                <div class="w-16 h-16 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden">
+                    <img src="/images/SALIM.jpeg" alt="Volley" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Rifa Nabela Putra</h4>
+                <p class="text-slate-400 text-xs mt-1">Kadiv Volley</p>
+                <p class="text-slate-500 text-xs">Manajemen Informatika '23</p>
+            </div>
+            
+            <!-- 14. Catur -->
+            <div class="reveal bg-slate-800/30 p-5 rounded-xl border border-slate-700/30 text-center" style="transition-delay: 150ms;">
+                <div class="w-16 h-16 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden">
+                    <img src="/images/SALIM.jpeg" alt="Catur" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Ahman Nur Huda</h4>
+                <p class="text-slate-400 text-xs mt-1">Kadiv Catur</p>
+                <p class="text-slate-500 text-xs">Produksi Manajemen Industri Perkebunan '23</p>
+            </div>
+            
+            <!-- 15. Basket -->
+            <div class="reveal bg-slate-800/30 p-5 rounded-xl border border-slate-700/30 text-center">
+                <div class="w-16 h-16 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden">
+                    <img src="/images/SALIM.jpeg" alt="Basket" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Clara Aneza</h4>
+                <p class="text-slate-400 text-xs mt-1">Kadiv Basket</p>
+                <p class="text-slate-500 text-xs">Teknologi Perbenihan '23</p>
+            </div>
+            
+            <!-- 16. Badminton -->
+            <div class="reveal bg-slate-800/30 p-5 rounded-xl border border-slate-700/30 text-center" style="transition-delay: 50ms;">
+                <div class="w-16 h-16 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden">
+                    <img src="/images/SALIM.jpeg" alt="Badminton" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">M Abdul Aziz</h4>
+                <p class="text-slate-400 text-xs mt-1">Kadiv Badminton</p>
+                <p class="text-slate-500 text-xs">Mekanisasi Pertanian '23</p>
+            </div>
+            
+            <!-- 17. Tenis Meja -->
+            <div class="reveal bg-slate-800/30 p-5 rounded-xl border border-slate-700/30 text-center" style="transition-delay: 100ms;">
+                <div class="w-16 h-16 bg-slate-600 rounded-full mx-auto mb-3 overflow-hidden">
+                    <img src="/images/SALIM.jpeg" alt="Tenis Meja" loading="lazy" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-bold text-white text-sm">Rana Santayana</h4>
+                <p class="text-slate-400 text-xs mt-1">Kadiv Tenis Meja</p>
+                <p class="text-slate-500 text-xs">Perjalanan Wisata '23</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FAQ SECTION ==================== -->
+<section id="faq" class="py-20 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+            <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">FAQ</h2>
+            <h3 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">Pertanyaan Umum</h3>
+            <p class="mt-4 text-slate-500">Temukan jawaban atas pertanyaan yang sering diajukan.</p>
+        </div>
+        
+        <div class="space-y-4">
+            <!-- FAQ Item 1 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden reveal">
+                <button class="faq-toggle w-full px-6 py-4 text-left bg-white hover:bg-slate-50 flex justify-between items-center transition-colors" onclick="toggleFaq(this)">
+                    <span class="font-semibold text-slate-900">Bagaimana cara bergabung dengan UKM Olahraga?</span>
+                    <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                </button>
+                <div class="faq-content bg-white">
+                    <div class="px-6 py-4 text-slate-600">
+                        <p>Anda bisa mengisi form pendaftaran di halaman ini atau datang langsung ke sekretariat UKM Olahraga di Politeknik Negeri Lampung. Setelah itu, tim kami akan menghubungi Anda untuk informasi lebih lanjut.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 2 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden reveal">
+                <button class="faq-toggle w-full px-6 py-4 text-left bg-white hover:bg-slate-50 flex justify-between items-center transition-colors" onclick="toggleFaq(this)">
+                    <span class="font-semibold text-slate-900">Apakah ada biaya pendaftaran?</span>
+                    <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                </button>
+                <div class="faq-content bg-white">
+                    <div class="px-6 py-4 text-slate-600">
+                        <p>Tidak ada biaya pendaftaran. UKM Olahraga Polinela gratis untuk semua mahasiswa aktif Politeknik Negeri Lampung.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 3 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden reveal">
+                <button class="faq-toggle w-full px-6 py-4 text-left bg-white hover:bg-slate-50 flex justify-between items-center transition-colors" onclick="toggleFaq(this)">
+                    <span class="font-semibold text-slate-900">Kapan jadwal latihan?</span>
+                    <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                </button>
+                <div class="faq-content bg-white">
+                    <div class="px-6 py-4 text-slate-600">
+                        <p>Jadwal latihan berbeda untuk setiap divisi. Silakan lihat bagian Divisi untuk informasi jadwal latihan masing-masing cabang olahraga.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 4 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden reveal">
+                <button class="faq-toggle w-full px-6 py-4 text-left bg-white hover:bg-slate-50 flex justify-between items-center transition-colors" onclick="toggleFaq(this)">
+                    <span class="font-semibold text-slate-900">Apakah harus punya pengalaman sebelumnya?</span>
+                    <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                </button>
+                <div class="faq-content bg-white">
+                    <div class="px-6 py-4 text-slate-600">
+                        <p>Tidak wajib. Kami menerima semua mahasiswa yang berminat, baik yang sudah berpengalaman maupun pemula. Pelatih kami akan membimbing Anda dari dasar.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 5 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden reveal">
+                <button class="faq-toggle w-full px-6 py-4 text-left bg-white hover:bg-slate-50 flex justify-between items-center transition-colors" onclick="toggleFaq(this)">
+                    <span class="font-semibold text-slate-900">Apakah ada kompetisi yang diikuti?</span>
+                    <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                </button>
+                <div class="faq-content bg-white">
+                    <div class="px-6 py-4 text-slate-600">
+                        <p>Ya, kami rutin mengikuti berbagai kompetisi seperti POPDA, PORDA, liga mahasiswa, dan turnamen antar kampus di tingkat regional maupun nasional.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FORM PENDAFTARAN ==================== -->
+<section id="contact" class="py-20 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+            <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Bergabung</h2>
+            <h3 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">Form Pendaftaran</h3>
+            <p class="mt-4 text-slate-500">Isi form di bawah untuk menjadi anggota UKM Olahraga Polinela.</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 reveal">
+            <form id="registrationForm" class="space-y-6" novalidate>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2" for="nama_lengkap">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" id="nama_lengkap" name="nama_lengkap" required minlength="3" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="Masukkan nama lengkap">
+                        <p class="text-xs text-red-500 mt-1 hidden" id="nama_error">Nama lengkap minimal 3 karakter</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2" for="nim">NIM <span class="text-red-500">*</span></label>
+                        <input type="text" id="nim" name="nim" required maxlength="20" pattern="[0-9]{9,}" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none transition-all uppercase" placeholder="Contoh: 230501001">
+                        <p class="text-xs text-red-500 mt-1 hidden" id="nim_error">NIM minimal 9 angka</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2" for="program_studi">Program Studi <span class="text-red-500">*</span></label>
+                        <input type="text" id="program_studi" name="program_studi" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="Contoh: Manajemen Informatika">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2" for="semester">Semester <span class="text-red-500">*</span></label>
+                        <select id="semester" name="semester" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
+                            <option value="">Pilih Semester</option>
+                            <option value="Semester 1">Semester 1</option>
+                            <option value="Semester 2">Semester 2</option>
+                            <option value="Semester 3">Semester 3</option>
+                            <option value="Semester 4">Semester 4</option>
+                            <option value="Semester 5">Semester 5</option>
+                            <option value="Semester 6">Semester 6</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Cabang Olahraga Pilihan <span class="text-red-500">*</span></label>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-600 transition-colors">
+                            <input type="radio" name="olahraga" value="futsal" required class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-medium">Futsal</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-600 transition-colors">
+                            <input type="radio" name="olahraga" value="badminton" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-medium">Badminton</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-600 transition-colors">
+                            <input type="radio" name="olahraga" value="basket" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-medium">Basket</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-600 transition-colors">
+                            <input type="radio" name="olahraga" value="tenis_meja" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-medium">Tenis Meja</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-600 transition-colors">
+                            <input type="radio" name="olahraga" value="catur" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-medium">Catur</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-600 transition-colors">
+                            <input type="radio" name="olahraga" value="volley" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-medium">Volley</span>
+                        </label>
+                    </div>
+                    <p class="text-xs text-red-500 mt-1 hidden" id="olahraga_error">Pilih cabang olahraga</p>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2" for="whatsapp">Nomor WhatsApp <span class="text-red-500">*</span></label>
+                    <input type="tel" id="whatsapp" name="whatsapp" required pattern="^08[0-9]{9,12}$" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="08xxxxxxxxxx">
+                    <p class="text-xs text-slate-500 mt-1">Format: 081234567890</p>
+                    <p class="text-xs text-red-500 mt-1 hidden" id="whatsapp_error">Nomor WhatsApp harus dimulai dengan 08</p>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2" for="alasan">Alasan Bergabung <span class="text-red-500">*</span></label>
+                    <textarea id="alasan" name="alasan" required rows="3" maxlength="500" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="Ceritakan alasan Anda ingin bergabung..."></textarea>
+                    <div class="flex justify-between items-center mt-1">
+                        <p class="text-xs text-slate-500">Maksimal 500 karakter</p>
+                        <p class="text-xs text-slate-400"><span id="charCount">0</span>/500</p>
+                    </div>
+                </div>
+                
+                <button type="submit" id="submitBtn" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-500/30 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                    <span id="btnText">Kirim Pendaftaran</span>
+                    <span id="btnLoading" class="hidden flex items-center justify-center gap-2">
+                        <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Mengirim...
+                    </span>
+                </button>
+                
+                <!-- Message Container -->
+                <div id="formMessage" class="hidden mt-4 p-4 rounded-xl text-sm font-medium"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="bg-slate-900 text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            <!-- Kolom 1: Info UKM -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="/images/logoukmo.png" alt="Logo UKM" class="w-14 h-14 object-contain bg-white rounded-lg p-1">
+                    <div>
+                        <div class="font-bold text-lg text-white">UKM POLINELA</div>
+                        <div class="text-xs text-slate-400">Unit Kegiatan Mahasiswa Olahraga</div>
+                    </div>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Wadah pengembangan bakat dan prestasi olahraga mahasiswa Politeknik Negeri Lampung.
+                </p>
+                <div class="flex gap-3 pt-2">
+                    <a href="https://www.instagram.com/ukmolahraga_polinela/" target="_blank" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@UkmOlahragaPolinela" target="_blank" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@ukmolahragapolinela" target="_blank" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Kolom 2: Link Cepat -->
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-white">Link Cepat</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#about" class="text-slate-400 hover:text-blue-400 transition-colors">Tentang Kami</a></li>
+                    <li><a href="#divisi" class="text-slate-400 hover:text-blue-400 transition-colors">Divisi Olahraga</a></li>
+                     <li><a href="/cek-status" class="text-blue-400 hover:text-blue-500 transition-colors font-medium">
+                        <i class="fas fa-search mr-1"></i>Cek Status</a></li>
+                    <li><a href="#program" class="text-slate-400 hover:text-blue-400 transition-colors">Program Kegiatan</a></li>
+                    <li><a href="#galeri" class="text-slate-400 hover:text-blue-400 transition-colors">Galeri</a></li>
+                    <li><a href="#contact" class="text-slate-400 hover:text-blue-400 transition-colors">Pendaftaran</a></li>
+                </ul>
+            </div>
+            
+            <!-- Kolom 3: Cabang Olahraga -->
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-white">Cabang Olahraga</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i class="fas fa-futbol text-xs"></i> Futsal</a></li>
+                    <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i class="fas fa-table-tennis text-xs"></i> Badminton</a></li>
+                    <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i class="fas fa-basketball-ball text-xs"></i> Basket</a></li>
+                    <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i class="fas fa-ping-pong-paddle-ball text-xs"></i> Tenis Meja</a></li>
+                    <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i class="fas fa-chess text-xs"></i> Catur</a></li>
+                    <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i class="fas fa-volleyball-ball text-xs"></i> Volley</a></li>
+                </ul>
+            </div>
+            
+            <!-- Kolom 4: Kontak -->
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-white">Kontak Kami</h4>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-map-marker-alt text-blue-500 mt-1"></i>
+                        <span class="text-slate-400">Politeknik Negeri Lampung<br>Jl. Soekarno Hatta No.10<br>Bandar Lampung, Lampung</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-envelope text-blue-500"></i>
+                        <span class="text-slate-400">ukm.olahraga@polinela.ac.id</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-phone text-blue-500"></i>
+                        <span class="text-slate-400">+62 812-3456-7890</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-clock text-blue-500"></i>
+                        <span class="text-slate-400">Senin - Jumat: 08.00 - 16.00</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Bottom Bar -->
+        <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-slate-400 text-sm text-center md:text-left">
+                &copy; 2025 UKM Olahraga Politeknik Negeri Lampung. All rights reserved.
+            </p>
+            <div class="flex items-center gap-4">
+                <p class="text-slate-500 text-xs">
+                    Built with <i class="fas fa-heart text-red-500"></i> using Rust & Axum
+                </p>
+                <a href="/admin" class="text-slate-500 hover:text-blue-400 text-xs flex items-center gap-1">
+                    <i class="fas fa-lock"></i> Admin Login
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ==================== FLOATING BUTTONS ==================== -->
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/6285609134706?text=Halo%20UKM%20Olahraga%20Polinela,%20saya%20ingin%20bertanya%20tentang%20pendaftaran..." 
+   target="_blank"
+   class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all z-50 group animate-bounce">
+    <i class="fab fa-whatsapp text-3xl"></i>
+    <span class="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-slate-800 text-white px-3 py-1 rounded-lg text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+        Chat WhatsApp
+    </span>
+</a>
+
+<!-- Scroll to Top Button -->
+<button id="scrollTopBtn" onclick="scrollToTop()" class="fixed bottom-6 left-6 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition-all z-50 hidden">
+    <i class="fas fa-arrow-up text-xl"></i>
+</button>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// === Mobile Menu Toggle ===
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+
+mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu.classList.toggle('active');
+    const icon = mobileMenuBtn.querySelector('i');
+    if (mobileMenu.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+    } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+    }
+});
+
+// Close mobile menu when clicking on a link
+mobileMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+        mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+    });
+});
+
+// === Scroll Animation ===
+document.addEventListener('DOMContentLoaded', () => {
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
+    });
+    reveals.forEach((el) => revealOnScroll.observe(el));
+});
+
+// === Navbar scroll effect ===
+window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+        nav.classList.add('shadow-md');
+    } else {
+        nav.classList.remove('shadow-md');
+    }
+    
+    // Show/hide scroll to top button
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    if (window.scrollY > 300) {
+        scrollTopBtn.classList.remove('hidden');
+        scrollTopBtn.classList.add('visible');
+    } else {
+        scrollTopBtn.classList.add('hidden');
+        scrollTopBtn.classList.remove('visible');
+    }
+});
+
+// === Scroll to Top Function ===
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+// === FAQ Toggle Function ===
+function toggleFaq(button) {
+    const content = button.nextElementSibling;
+    const icon = button.querySelector('i');
+    
+    // Toggle active class
+    content.classList.toggle('active');
+    
+    // Rotate icon
+    if (content.classList.contains('active')) {
+        icon.style.transform = 'rotate(180deg)';
+    } else {
+        icon.style.transform = 'rotate(0deg)';
+    }
+}
+
+// === Character Counter for Textarea ===
+const alasanTextarea = document.getElementById('alasan');
+const charCount = document.getElementById('charCount');
+
+alasanTextarea?.addEventListener('input', () => {
+    charCount.textContent = alasanTextarea.value.length;
+});
+
+// === Form Registration Handler ===
+const registrationForm = document.getElementById('registrationForm');
+const submitBtn = document.getElementById('submitBtn');
+const btnText = document.getElementById('btnText');
+const btnLoading = document.getElementById('btnLoading');
+const formMessage = document.getElementById('formMessage');
+
+registrationForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    // Reset error messages
+    document.querySelectorAll('.text-red-500.hidden').forEach(el => el.classList.add('hidden'));
+    formMessage.classList.add('hidden');
+    
+    // Collect form data
+    const formData = {
+        nama_lengkap: document.getElementById('nama_lengkap')?.value.trim(),
+        nim: document.getElementById('nim')?.value.trim().toUpperCase(),
+        program_studi: document.getElementById('program_studi')?.value.trim(),
+        semester: document.getElementById('semester')?.value,
+        olahraga: document.querySelector('input[name="olahraga"]:checked')?.value,
+        whatsapp: document.getElementById('whatsapp')?.value.trim(),
+        alasan: document.getElementById('alasan')?.value.trim(),
+    };
+    
+    // Client-side validation
+    let hasError = false;
+    
+    if (!formData.nama_lengkap || formData.nama_lengkap.length < 3) {
+        document.getElementById('nama_error')?.classList.remove('hidden');
+        hasError = true;
+    }
+    
+    if (!formData.nim || formData.nim.length < 9) {
+        document.getElementById('nim_error')?.classList.remove('hidden');
+        hasError = true;
+    }
+    
+    if (!formData.olahraga) {
+        document.getElementById('olahraga_error')?.classList.remove('hidden');
+        hasError = true;
+    }
+    
+    if (!formData.whatsapp || !formData.whatsapp.match(/^08[0-9]{9,12}$/)) {
+        document.getElementById('whatsapp_error')?.classList.remove('hidden');
+        hasError = true;
+    }
+    
+    if (hasError) {
+        formMessage.classList.remove('hidden');
+        formMessage.className = 'mt-4 p-4 rounded-xl text-sm font-medium bg-red-100 text-red-700 border border-red-200';
+        formMessage.innerHTML = '<strong>❌ Validasi Gagal!</strong> Mohon periksa kembali data Anda.';
+        return;
+    }
+    
+    // Disable button & show loading
+    submitBtn.disabled = true;
+    btnText.classList.add('hidden');
+    btnLoading.classList.remove('hidden');
+    
+    try {
+        const response = await fetch('/api/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData),
+        });
+        
+        const result = await response.json();
+        
+        // Show message
+        formMessage.classList.remove('hidden');
+        if (result.success) {
+            formMessage.className = 'mt-4 p-4 rounded-xl text-sm font-medium bg-green-100 text-green-700 border border-green-200';
+            formMessage.innerHTML = `<strong>✅ Berhasil!</strong> ${result.message}`;
+            registrationForm.reset();
+            charCount.textContent = '0';
+        } else {
+            formMessage.className = 'mt-4 p-4 rounded-xl text-sm font-medium bg-red-100 text-red-700 border border-red-200';
+            formMessage.innerHTML = `<strong>❌ Gagal!</strong> ${result.message || 'Terjadi kesalahan'}`;
+        }
+    } catch (error) {
+        console.error('Registration error:', error);
+        formMessage.classList.remove('hidden');
+        formMessage.className = 'mt-4 p-4 rounded-xl text-sm font-medium bg-red-100 text-red-700 border border-red-200';
+        formMessage.innerHTML = '<strong>❌ Error!</strong> Gagal terhubung ke server. Pastikan server backend berjalan.';
+    } finally {
+        // Enable button & hide loading
+        submitBtn.disabled = false;
+        btnText.classList.remove('hidden');
+        btnLoading.classList.add('hidden');
+    }
+});
+</script>
+</body>
+</html>

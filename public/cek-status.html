@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Status Pendaftaran - UKM Olahraga Polinela</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-cyan-50 min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="/" class="flex items-center gap-3">
+                    <img src="/images/logoukmo.png" alt="Logo" class="w-10 h-10 object-contain">
+                    <div>
+                        <span class="font-bold text-slate-800">UKM POLINELA</span>
+                        <span class="block text-xs text-slate-500">Olahraga</span>
+                    </div>
+                </a>
+                <a href="/" class="text-slate-600 hover:text-blue-600 font-medium">
+                    <i class="fas fa-home mr-2"></i>Beranda
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-2xl mx-auto px-4 py-12">
+        <div class="text-center mb-8 fade-in">
+            <h1 class="text-3xl font-bold text-slate-900 mb-2">Cek Status Pendaftaran</h1>
+            <p class="text-slate-600">Masukkan NIM Anda untuk mengecek status pendaftaran UKM Olahraga</p>
+        </div>
+
+        <!-- Search Form -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 fade-in">
+            <form id="checkStatusForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        <i class="fas fa-id-card mr-2 text-blue-600"></i>Nomor Induk Mahasiswa (NIM)
+                    </label>
+                    <input type="text" id="nimInput" 
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition-all uppercase" 
+                        placeholder="Contoh: 230501001" 
+                        required>
+                </div>
+                
+                <button type="submit" 
+                    class="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold py-3.5 rounded-xl hover:from-blue-700 hover:to-cyan-600 transition-all shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2">
+                    <i class="fas fa-search"></i>
+                    Cek Status
+                </button>
+            </form>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="hidden text-center py-8">
+                <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent"></div>
+                <p class="mt-4 text-slate-600">Memeriksa status pendaftaran...</p>
+            </div>
+
+            <!-- Result -->
+            <div id="resultState" class="hidden mt-8">
+                <div id="resultContent" class="fade-in">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="hidden mt-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-center">
+                <i class="fas fa-exclamation-circle mr-2"></i>
+                <span id="errorText"></span>
+            </div>
+        </div>
+
+        <!-- Info Card -->
+        <div class="mt-8 bg-blue-50 rounded-2xl p-6 border border-blue-100 fade-in">
+            <h3 class="font-semibold text-blue-900 mb-3">
+                <i class="fas fa-info-circle mr-2"></i>Informasi Status
+            </h3>
+            <ul class="space-y-2 text-sm text-blue-800">
+                <li class="flex items-start gap-2">
+                    <span class="inline-block w-2 h-2 bg-yellow-500 rounded-full mt-1.5 flex-shrink-0"></span>
+                    <span><strong>Pending:</strong> Pendaftaran sedang diproses dan menunggu verifikasi</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="inline-block w-2 h-2 bg-green-500 rounded-full mt-1.5 flex-shrink-0"></span>
+                    <span><strong>Approved:</strong> Pendaftaran disetujui. Selamat! Anda menjadi anggota UKM Olahraga</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="inline-block w-2 h-2 bg-red-500 rounded-full mt-1.5 flex-shrink-0"></span>
+                    <span><strong>Rejected:</strong> Pendaftaran ditolak. Silakan hubungi admin untuk informasi lebih lanjut</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="mt-8 text-center">
+            <a href="/" class="inline-flex items-center gap-2 text-slate-600 hover:text-blue-600 font-medium transition-colors">
+                <i class="fas fa-arrow-left"></i>
+                Kembali ke Beranda
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-400 text-sm">
+                &copy; 2025 UKM Olahraga Politeknik Negeri Lampung. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('checkStatusForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const nim = document.getElementById('nimInput').value.trim().toUpperCase();
+            const loadingState = document.getElementById('loadingState');
+            const resultState = document.getElementById('resultState');
+            const resultContent = document.getElementById('resultContent');
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            
+            // Reset states
+            loadingState.classList.remove('hidden');
+            resultState.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+            
+            try {
+                const response = await fetch(`/api/registrations/status/${nim}`);
+                const data = await response.json();
+                
+                loadingState.classList.add('hidden');
+                
+                if (response.ok && data.found) {
+                    const registration = data.data;
+                    const statusConfig = getStatusConfig(registration.status);
+                    
+                    resultContent.innerHTML = `
+                        <div class="bg-white border-2 ${statusConfig.borderColor} rounded-2xl p-6">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 ${statusConfig.bgColor} rounded-full flex items-center justify-center text-3xl">
+                                    ${statusConfig.icon}
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-900">${registration.nama_lengkap}</h3>
+                                    <p class="text-slate-500">${registration.nim} • ${registration.program_studi}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-slate-50 rounded-xl p-4">
+                                    <p class="text-xs text-slate-500 mb-1">Cabang Olahraga</p>
+                                    <p class="font-semibold text-slate-900 capitalize">${registration.olahraga.replace('_', ' ')}</p>
+                                </div>
+                                <div class="bg-slate-50 rounded-xl p-4">
+                                    <p class="text-xs text-slate-500 mb-1">Semester</p>
+                                    <p class="font-semibold text-slate-900">${registration.semester}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <p class="text-xs text-slate-500 mb-2">Status Pendaftaran</p>
+                                <span class="inline-flex items-center gap-2 px-4 py-3 ${statusConfig.badgeColor} rounded-xl font-semibold text-lg">
+                                    ${statusConfig.icon} ${registration.status.toUpperCase()}
+                                </span>
+                            </div>
+                            
+                            <div class="border-t border-slate-200 pt-4">
+                                <p class="text-xs text-slate-500 mb-1">Tanggal Pendaftaran</p>
+                                <p class="font-medium text-slate-900">${formatDate(registration.created_at)}</p>
+                            </div>
+                            
+                            ${registration.status === 'approved' ? `
+                                <div class="mt-6 p-4 bg-green-50 border border-green-200 rounded-xl">
+                                    <p class="text-green-800 text-sm text-center">
+                                        <i class="fas fa-check-circle mr-2"></i>
+                                        Selamat! Anda telah diterima sebagai anggota UKM Olahraga. Silakan hubungi admin untuk informasi selanjutnya.
+                                    </p>
+                                </div>
+                            ` : ''}
+                            
+                            ${registration.status === 'rejected' ? `
+                                <div class="mt-6 p-4 bg-red-50 border border-red-200 rounded-xl">
+                                    <p class="text-red-800 text-sm text-center">
+                                        <i class="fas fa-info-circle mr-2"></i>
+                                        Pendaftaran Anda ditolak. Silakan hubungi admin UKM untuk informasi lebih lanjut.
+                                    </p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    
+                    resultState.classList.remove('hidden');
+                } else {
+                    errorText.textContent = 'Data pendaftaran dengan NIM tersebut tidak ditemukan. Pastikan NIM yang Anda masukkan sudah benar.';
+                    errorMessage.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error checking status:', error);
+                loadingState.classList.add('hidden');
+                errorText.textContent = 'Terjadi kesalahan saat memeriksa status. Silakan coba lagi nanti.';
+                errorMessage.classList.remove('hidden');
+            }
+        });
+        
+        function getStatusConfig(status) {
+            const configs = {
+                pending: {
+                    bgColor: 'bg-yellow-100',
+                    borderColor: 'border-yellow-300',
+                    badgeColor: 'bg-yellow-100 text-yellow-800',
+                    icon: '⏳'
+                },
+                approved: {
+                    bgColor: 'bg-green-100',
+                    borderColor: 'border-green-300',
+                    badgeColor: 'bg-green-100 text-green-800',
+                    icon: '✅'
+                },
+                rejected: {
+                    bgColor: 'bg-red-100',
+                    borderColor: 'border-red-300',
+                    badgeColor: 'bg-red-100 text-red-800',
+                    icon: '❌'
+                }
+            };
+            return configs[status] || configs.pending;
+        }
+        
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+    </script>
+</body>
+</html>
